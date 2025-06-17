@@ -1,5 +1,5 @@
 # SPRINT 1 # 
-![image](https://drive.google.com/file/d/14FlcfMyJgeVowOrZMPtX2CR7nSPHj9hP/view?usp=drive_link)
+![Image Description](https://drive.google.com/uc?export=view&id=14FlcfMyJgeVowOrZMPtX2CR7nSPHj9hP)
 
 
 
