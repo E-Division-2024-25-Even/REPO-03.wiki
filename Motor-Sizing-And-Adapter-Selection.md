@@ -11,13 +11,14 @@
       line-height: 1.6;
     }
     h2, h3 {
-      color: #333;
+      color: #2c3e50;
+      margin-top: 30px;
     }
     ul {
       padding-left: 20px;
     }
     li {
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     table {
       border-collapse: collapse;
@@ -36,17 +37,17 @@
       color: #2a7ae2;
     }
     hr {
-      margin: 20px 0;
-      border: 0;
+      margin: 25px 0;
+      border: none;
       border-top: 1px solid #ccc;
     }
   </style>
 </head>
 <body>
 
-  <h2>🔧 MOTOR SIZING & ADAPTER SELECTION:</h2>
+  <h2>🔧 MOTOR SIZING & ADAPTER SELECTION</h2>
 
-  <h3>LOAD ESTIMATION:</h3>
+  <h3>LOAD ESTIMATION</h3>
   <ul>
     <li>Metal Arm Gripper = 55g</li>
     <li>Metal Leads = 40g</li>
@@ -58,7 +59,7 @@
 
   <hr>
 
-  <h3>TORQUE CALCULATION:</h3>
+  <h3>TORQUE CALCULATION</h3>
   <p>Force (F) = m × a = 0.75 kg × 1.5 m/s² = <strong>1.125 N</strong></p>
   <p>(Assuming acceleration <strong>a = 1.5 m/s²</strong> for moderate speed)</p>
   <p>Radius (r) = 0.025 m</p>
@@ -67,29 +68,31 @@
 
   <hr>
 
-  <h3>MOTOR USED:</h3>
+  <h3>MOTOR USED</h3>
   <ul>
-    <li><strong>2 × 60 RPM 12V DC Motors</strong><br>
-        Torque ≈ 1.2 kg·cm = 117.7 mNm<br>
-        ✅ <strong>Sufficient for Application</strong>
+    <li>
+      <strong>2 × 60 RPM 12V DC Motors</strong><br>
+      Torque ≈ 1.2 kg·cm = 117.7 mNm<br>
+      ✅ <strong>Sufficient for Application</strong>
     </li>
   </ul>
 
   <hr>
 
-  <h3>SERVO MOTOR:</h3>
+  <h3>SERVO MOTOR</h3>
   <ul>
-    <li><strong>MG996R Servo Motor</strong><br>
-        Torque: 10 kg·cm<br>
-        Voltage: 4.8V – 7.2V<br>
-        Stall Current: ~2.5A, Typical: ~0.9A<br>
-        ✅ <strong>Suitable for Gripper Operation</strong>
+    <li>
+      <strong>MG996R Servo Motor</strong><br>
+      Torque: 10 kg·cm<br>
+      Voltage: 4.8V – 7.2V<br>
+      Stall Current: ~2.5A, Typical: ~0.9A<br>
+      ✅ <strong>Suitable for Gripper Operation</strong>
     </li>
   </ul>
 
   <hr>
 
-  <h3>POWER SUPPLY:</h3>
+  <h3>POWER SUPPLY</h3>
   <ul>
     <li>2 × 60 RPM DC Motors = 0.3A × 2 = 0.6A</li>
     <li>1 × MG996R Servo Motor = ~1A average (up to 2.5A stall)</li>
@@ -99,7 +102,7 @@
 
   <hr>
 
-  <h3>FINAL SELECTION:</h3>
+  <h3>FINAL SELECTION</h3>
   <table>
     <tr>
       <th>Component</th>
