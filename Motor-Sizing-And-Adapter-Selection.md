@@ -2,125 +2,114 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Motor Sizing & Adapter Selection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claw Machine - Motor Sizing Report</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      padding: 20px;
-      background-color: #f9f9f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f2f4f8;
+      color: #333;
+      padding: 2rem;
       line-height: 1.6;
     }
-    h2, h3 {
+    h1, h2 {
       color: #2c3e50;
-      margin-top: 30px;
-    }
-    ul {
-      padding-left: 20px;
-    }
-    li {
-      margin-bottom: 6px;
     }
     table {
-      border-collapse: collapse;
       width: 100%;
-      margin-top: 10px;
-    }
-    table, th, td {
-      border: 1px solid #ccc;
+      border-collapse: collapse;
+      margin: 1rem 0;
     }
     th, td {
-      padding: 10px;
+      border: 1px solid #ccc;
+      padding: 0.75rem;
       text-align: left;
     }
-    .highlight {
-      font-weight: bold;
-      color: #2a7ae2;
+    th {
+      background-color: #e3e7ed;
     }
-    hr {
-      margin: 25px 0;
-      border: none;
-      border-top: 1px solid #ccc;
+    .section {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      border-radius: 10px;
+    }
+    .note {
+      background: #fff4e5;
+      padding: 1rem;
+      border-left: 5px solid #ffa502;
+      margin: 1rem 0;
+      border-radius: 6px;
     }
   </style>
 </head>
 <body>
 
-  <h2>🔧 MOTOR SIZING & ADAPTER SELECTION</h2>
+  <h1>🎮 Claw Machine Project</h1>
+  <h2>🔧 Motor Sizing & Adapter Selection</h2>
 
-  <h3>LOAD ESTIMATION</h3>
-  <ul>
-    <li>Metal Arm Gripper = 55g</li>
-    <li>Metal Leads = 40g</li>
-    <li>Foam/Acrylic Load ≈ 300g</li>
-    <li>L-Clamps + Nuts/Bolts ≈ 250g</li>
-    <li>Nylon Rods + Others ≈ 100g</li>
-  </ul>
-  <p class="highlight">Total Load ≈ 0.75 kg</p>
+  <div class="section">
+    <h3>Step 1: Load Estimation</h3>
+    <table>
+      <thead>
+        <tr><th>Component</th><th>Approx. Weight (kg)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Metal Arm Gripper</td><td>0.055</td></tr>
+        <tr><td>Metal Leads</td><td>0.040</td></tr>
+        <tr><td>Foam / Acrylic Base</td><td>0.300</td></tr>
+        <tr><td>L-Clamps + Bolts</td><td>0.250</td></tr>
+        <tr><td>Nylon Rods + Misc.</td><td>0.100</td></tr>
+        <tr><th>Total Load</th><th>~0.75 kg</th></tr>
+      </tbody>
+    </table>
+  </div>
 
-  <hr>
+  <div class="section">
+    <h3>Step 2: Torque Requirement (DC Motors)</h3>
+    <p><strong>Assumptions:</strong></p>
+    <ul>
+      <li>Acceleration (a) = 1.5 m/s²</li>
+      <li>Radius (r) = 2.5 cm = 0.025 m</li>
+      <li>Mass (m) = 0.75 kg</li>
+    </ul>
+    <p>Force: F = m × a = 0.75 × 1.5 = <strong>1.125 N</strong></p>
+    <p>Torque: T = F × r = 1.125 × 0.025 = <strong>0.0281 Nm = 28.1 mNm</strong></p>
+    <p>With Safety Factor ×3 → <strong>T<sub>req</sub> ≈ 84.3 mNm</strong></p>
 
-  <h3>TORQUE CALCULATION</h3>
-  <p>Force (F) = m × a = 0.75 kg × 1.5 m/s² = <strong>1.125 N</strong></p>
-  <p>(Assuming acceleration <strong>a = 1.5 m/s²</strong> for moderate speed)</p>
-  <p>Radius (r) = 0.025 m</p>
-  <p>Torque (T) = F × r = 1.125 × 0.025 = <strong>0.0281 Nm = 28.1 mNm</strong></p>
-  <p class="highlight">Safety Factor = 3 ⇒ T<sub>required</sub> = 28.1 × 3 = 84.3 mNm</p>
+    <div class="note">
+      ✅ 60 RPM Motor Torque (1.2 kg·cm = 117.7 mNm) is sufficient!
+    </div>
+  </div>
 
-  <hr>
+  <div class="section">
+    <h3>Step 3: Servo Motor – MG996R</h3>
+    <ul>
+      <li>Torque: 0.92 Nm</li>
+      <li>Voltage: 4.8–7.2V</li>
+      <li>Current: 0.5–2.5A (avg. 1A)</li>
+    </ul>
+    <p>Capable of handling the 55g gripper load efficiently.</p>
+  </div>
 
-  <h3>MOTOR USED</h3>
-  <ul>
-    <li>
-      <strong>2 × 60 RPM 12V DC Motors</strong><br>
-      Torque ≈ 1.2 kg·cm = 117.7 mNm<br>
-      ✅ <strong>Sufficient for Application</strong>
-    </li>
-  </ul>
-
-  <hr>
-
-  <h3>SERVO MOTOR</h3>
-  <ul>
-    <li>
-      <strong>MG996R Servo Motor</strong><br>
-      Torque: 10 kg·cm<br>
-      Voltage: 4.8V – 7.2V<br>
-      Stall Current: ~2.5A, Typical: ~0.9A<br>
-      ✅ <strong>Suitable for Gripper Operation</strong>
-    </li>
-  </ul>
-
-  <hr>
-
-  <h3>POWER SUPPLY</h3>
-  <ul>
-    <li>2 × 60 RPM DC Motors = 0.3A × 2 = 0.6A</li>
-    <li>1 × MG996R Servo Motor = ~1A average (up to 2.5A stall)</li>
-    <li>Buffer = 50%</li>
-  </ul>
-  <p class="highlight">Total Current Requirement ≈ 1.6A ⇒ Recommended Adapter = 12V, 3A</p>
-
-  <hr>
-
-  <h3>FINAL SELECTION</h3>
-  <table>
-    <tr>
-      <th>Component</th>
-      <th>Selection</th>
-    </tr>
-    <tr>
-      <td>Motors</td>
-      <td>2 × 60 RPM DC Motors (12V)</td>
-    </tr>
-    <tr>
-      <td>Servo Motor</td>
-      <td>MG996R (10 kg·cm, 4.8–7.2V)</td>
-    </tr>
-    <tr>
-      <td>Power Adapter</td>
-      <td>12V, 3A DC Adapter</td>
-    </tr>
-  </table>
+  <div class="section">
+    <h3>Step 4: Adapter Selection</h3>
+    <table>
+      <thead>
+        <tr><th>Device</th><th>Voltage</th><th>Current</th><th>Quantity</th><th>Total Current</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>60 RPM DC Motors</td><td>12V</td><td>~0.3 A</td><td>2</td><td>0.6 A</td></tr>
+        <tr><td>MG996R Servo</td><td>5–6V</td><td>~1 A</td><td>1</td><td>1 A</td></tr>
+        <tr><th colspan="4">Total Current (w/ Buffer)</th><th>~2.4 A</th></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      ✅ Recommended Adapter: <strong>12V, 3A DC</strong>  
+      🔄 Use buck converter (UBEC) to power servo from 12V safely
+    </div>
+  </div>
 
 </body>
 </html>
