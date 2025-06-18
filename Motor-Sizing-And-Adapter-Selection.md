@@ -1,115 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claw Machine - Motor Sizing Report</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #f2f4f8;
-      color: #333;
-      padding: 2rem;
-      line-height: 1.6;
-    }
-    h1, h2 {
-      color: #2c3e50;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1rem 0;
-    }
-    th, td {
-      border: 1px solid #ccc;
-      padding: 0.75rem;
-      text-align: left;
-    }
-    th {
-      background-color: #e3e7ed;
-    }
-    .section {
-      background: white;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 0 10px rgba(0,0,0,0.05);
-      border-radius: 10px;
-    }
-    .note {
-      background: #fff4e5;
-      padding: 1rem;
-      border-left: 5px solid #ffa502;
-      margin: 1rem 0;
-      border-radius: 6px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Machine Motor Sizing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h2 {
+            color: #333;
+        }
+        .section {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: #fff;
+        }
+    </style>
 </head>
 <body>
 
-  <h1>🎮 Claw Machine Project</h1>
-  <h2>🔧 Motor Sizing & Adapter Selection</h2>
+    <h2>✅ Updated Motor Sizing with Lead Screw Mechanism</h2>
 
-  <div class="section">
-    <h3>Step 1: Load Estimation</h3>
-    <table>
-      <thead>
-        <tr><th>Component</th><th>Approx. Weight (kg)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Metal Arm Gripper</td><td>0.055</td></tr>
-        <tr><td>Metal Leads</td><td>0.040</td></tr>
-        <tr><td>Foam / Acrylic Base</td><td>0.300</td></tr>
-        <tr><td>L-Clamps + Bolts</td><td>0.250</td></tr>
-        <tr><td>Nylon Rods + Misc.</td><td>0.100</td></tr>
-        <tr><th>Total Load</th><th>~0.75 kg</th></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section">
-    <h3>Step 2: Torque Requirement (DC Motors)</h3>
-    <p><strong>Assumptions:</strong></p>
-    <ul>
-      <li>Acceleration (a) = 1.5 m/s²</li>
-      <li>Radius (r) = 2.5 cm = 0.025 m</li>
-      <li>Mass (m) = 0.75 kg</li>
-    </ul>
-    <p>Force: F = m × a = 0.75 × 1.5 = <strong>1.125 N</strong></p>
-    <p>Torque: T = F × r = 1.125 × 0.025 = <strong>0.0281 Nm = 28.1 mNm</strong></p>
-    <p>With Safety Factor ×3 → <strong>T<sub>req</sub> ≈ 84.3 mNm</strong></p>
-
-    <div class="note">
-      ✅ 60 RPM Motor Torque (1.2 kg·cm = 117.7 mNm) is sufficient!
+    <div class="section">
+        <h3>🔹 Key Assumptions:</h3>
+        <ul>
+            <li>Lead screw radius: 0.005 m (5 mm)</li>
+            <li>Steel frame/platform + payload weight: ~1.5 kg</li>
+            <li>Coefficient of friction (screw-nut): ~0.4</li>
+            <li>Lead screw efficiency: ~30%</li>
+            <li>Factor of Safety: 1.5</li>
+            <li>Gravity = 9.8 m/s²</li>
+        </ul>
     </div>
-  </div>
 
-  <div class="section">
-    <h3>Step 3: Servo Motor – MG996R</h3>
-    <ul>
-      <li>Torque: 0.92 Nm</li>
-      <li>Voltage: 4.8–7.2V</li>
-      <li>Current: 0.5–2.5A (avg. 1A)</li>
-    </ul>
-    <p>Capable of handling the 55g gripper load efficiently.</p>
-  </div>
-
-  <div class="section">
-    <h3>Step 4: Adapter Selection</h3>
-    <table>
-      <thead>
-        <tr><th>Device</th><th>Voltage</th><th>Current</th><th>Quantity</th><th>Total Current</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>60 RPM DC Motors</td><td>12V</td><td>~0.3 A</td><td>2</td><td>0.6 A</td></tr>
-        <tr><td>MG996R Servo</td><td>5–6V</td><td>~1 A</td><td>1</td><td>1 A</td></tr>
-        <tr><th colspan="4">Total Current (w/ Buffer)</th><th>~2.4 A</th></tr>
-      </tbody>
-    </table>
-    <div class="note">
-      ✅ Recommended Adapter: <strong>12V, 3A DC</strong>  
-      🔄 Use buck converter (UBEC) to power servo from 12V safely
+    <div class="section">
+        <h3>⚙️ Step 1: Required Linear Force</h3>
+        <p><strong>F = μ × m × g = 0.4 × 1.5 × 9.8 = 5.88 N</strong></p>
     </div>
-  </div>
+
+    <div class="section">
+        <h3>⚙️ Step 2: Torque for Lead Screw</h3>
+        <p><strong>T = (F × d_m) / (2 × η)</strong></p>
+        <p>Mean diameter ≈ 0.008 m</p>
+        <p><strong>T = (5.88 × 0.008) / (2 × 0.3) = 0.0784 Nm</strong></p>
+        <p>With factor of safety: <strong>T_final = 1.5 × 0.0784 = 0.1176 Nm</strong></p>
+    </div>
+
+    <div class="section">
+        <h3>⚙️ Motor Power Calculation</h3>
+        <p>For 60 RPM motor: <strong>ω = 2π × (60 / 60) = 6.28 rad/s</strong></p>
+        <p><strong>P = T × ω = 0.1176 × 6.28 = 0.738 W</strong></p>
+        <p><strong>I = P / 12 = 0.0615 A</strong></p>
+        <p>Realistic current draw is still around <strong>0.5–1 A per motor under load.</strong></p>
+    </div>
+
+    <div class="section">
+        <h3>⚙️ MG996R Servo (Metal Arm Gripper)</h3>
+        <ul>
+            <li>Torque needed: ~1.5–2 kg·cm (light grip)</li>
+            <li>MG996R delivers 9.4 kg·cm (sufficient)</li>
+            <li>Current draw: ~2.5 A peak at stall</li>
+            <li>Voltage: 6V–7.2V</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>🔋 Adapter Selection (Updated)</h3>
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Voltage</th>
+                <th>Current Needed</th>
+                <th>Adapter Suggestion</th>
+            </tr>
+            <tr>
+                <td>2 x DC Motors (Lead Screw)</td>
+                <td>12V</td>
+                <td>~2 A total</td>
+                <td>12V, 2A or 3A adapter</td>
+            </tr>
+            <tr>
+                <td>1 x MG996R Servo (Gripper)</td>
+                <td>6V</td>
+                <td>2.5 A peak</td>
+                <td>6V, 3A adapter or BEC + battery</td>
+            </tr>
+        </table>
+    </div>
 
 </body>
 </html>
